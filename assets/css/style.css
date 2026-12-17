@@ -1,0 +1,224 @@
+/* py-PortaPack - sito
+   Impostazione ispirata alla landing page "Agnes" di Cruip (hero con pannello
+   colorato, schede delle caratteristiche, tre/quattro colonne finali), ma
+   HTML e CSS scritti da zero: nessun file del template e' incluso.
+   Nessuna dipendenza esterna: font di sistema, niente script, niente cookie. */
+
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --text: #5b6f80;
+  --heading: #1b2733;
+  --muted: #8a9bab;
+  --line: #e3e8ee;
+  --blue: #1a86e0;          /* azzurro_py-PortaPack */
+  --blue-light: #5cc2ff;
+  --blue-dark: #0b4fa0;
+  --green: #2f7d0d;         /* verde_O   - py-Launch */
+  --orange: #f4991b;        /* arancio_B - py-Software */
+  --red: #e30613;           /* rosso_D   - py-MultiPack */
+  --red-light: #fb5660;
+  --radius: 10px;
+  --shadow: 0 16px 40px rgba(27, 39, 51, .10);
+  --wrap: 1120px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { color: var(--heading); line-height: 1.2; margin: 0 0 .5em; font-weight: 700; }
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -.01em; }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+a { color: var(--blue); }
+a:hover { color: var(--blue-dark); }
+img { max-width: 100%; height: auto; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #eef2f6; padding: .1em .35em; border-radius: 4px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 16px; background: #fff; padding: 8px 12px; z-index: 10; }
+
+/* ---------- Header ---------- */
+.site-header { position: relative; z-index: 2; padding: 22px 0; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--heading); font-weight: 700; font-size: 1.15rem; }
+.brand img { width: 36px; height: 36px; }
+.nav { display: flex; align-items: center; gap: 22px; font-size: .95rem; }
+.nav a { color: var(--text); text-decoration: none; }
+.nav a:hover { color: var(--heading); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.lang a, .lang span { padding: 3px 11px; font-size: .82rem; font-weight: 700; text-decoration: none; }
+.lang span { background: var(--blue); color: #fff; }
+.lang a { color: var(--text); }
+@media (max-width: 760px) { .nav .nav-link { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: 40px 0 90px; overflow: hidden; }
+.hero::before {          /* pannello colorato a destra, come in Agnes */
+  content: ""; position: absolute; top: -120px; right: 0; bottom: 60px; width: 40%;
+  background: linear-gradient(160deg, var(--blue-light), var(--blue) 45%, var(--blue-dark));
+  z-index: 0;
+}
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.hero-logo { width: 84px; height: 84px; margin-bottom: 18px; }
+.hero .lead { font-size: 1.2rem; max-width: 30em; }
+.hero .sub { color: var(--muted); font-size: .95rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 14px; }
+/* Pulsanti: tutti larghi uguale (quanto serve alla riga piu' lunga, "from SourceForge.net":
+   185 px misurati con l'icona), arancio SourceForge per i download, scuro GitHub
+   per il codice. Le icone sono i loghi ufficiali (assets/icons/sourceforge.svg
+   e github-mark.svg, i sorgenti) copiati in linea nell'HTML di ogni pulsante
+   con fill="currentColor", cosi' si vedono anche da file://; per cambiarli,
+   ricopiare il path dal file SVG. Sono in bianco: GitHub ammette il
+   suo marchio in bianco o nero, senza altre modifiche. */
+:root { --btn-w: 12.5rem; --sf: #ff6600; --sf-dark: #e05a00; --gh: #24292f; --gh-dark: #1f2328; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: var(--btn-w); max-width: 100%; padding: 12px 18px; border-radius: 6px;
+  font-weight: 700; font-size: .95rem; line-height: 1.3; white-space: nowrap;
+  text-decoration: none; border: 0; cursor: pointer; color: #fff;
+  transition: transform .15s, box-shadow .15s, background-color .15s;
+}
+.btn:hover { transform: translateY(-1px); color: #fff; }
+.btn-icon { flex: none; width: 26px; height: 26px; display: block; }
+.btn-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.15; }
+.btn-main { font-size: 1rem; font-weight: 700; }
+.btn-sub { font-size: .74rem; font-weight: 400; opacity: .88; margin-top: 2px; }
+.btn-sf { background: var(--sf-dark); box-shadow: 0 8px 20px rgba(255, 102, 0, .28); }
+.btn-sf:hover { background: var(--sf); }
+.btn-gh { background: var(--gh); box-shadow: 0 8px 20px rgba(36, 41, 47, .25); }
+.btn-gh:hover { background: var(--gh-dark); }
+
+.shot {
+  position: relative; background: var(--surface); border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(11, 79, 160, .30); padding: 10px;
+}
+.shot figcaption { font-size: .85rem; color: var(--muted); padding: 8px 4px 0; text-align: center; }
+/* Screenshot veri (assets/img/): mostrati con width/height e CSS, senza
+   ricomprimerli; ogni immagine apre il file a grandezza piena. Nella sezione
+   Screenshot stanno in un riquadro di altezza fissa e non vengono mai
+   ingranditi oltre la loro misura. */
+.shot-hero { display: block; }
+.shot-hero img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.shot-frame {
+  display: flex; align-items: center; justify-content: center; height: 460px;
+  padding: 14px; border-radius: 6px; background: #eef3f8;
+}
+.shot-frame img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 4px; box-shadow: 0 4px 14px rgba(16, 24, 40, .14); }
+/* Screenshot su 2 colonne: splash e tray (larghe) in alto, menu e Opzioni
+   (strette e alte) sotto. Ogni immagine sta al massimo a 460 px di altezza. */
+.shots-grid { grid-template-columns: 1fr 1fr; }
+.shots-grid .shot { display: flex; flex-direction: column; }
+.shots-grid .shot-frame { flex: 1; height: auto; }
+.shots-grid .shot-frame img { max-height: 460px; }
+@media (max-width: 560px) { .shots-grid { grid-template-columns: 1fr; } .shots-grid .shot-frame img { max-height: 440px; } }
+.placeholder {
+  display: grid; place-items: center; text-align: center; aspect-ratio: 16 / 10;
+  border: 2px dashed #cfd8e2; border-radius: 6px; background: repeating-linear-gradient(45deg, #f9fbfc, #f9fbfc 12px, #f3f6f9 12px, #f3f6f9 24px);
+  color: var(--muted); font-size: .9rem; padding: 16px;
+}
+.placeholder strong { display: block; color: var(--heading); }
+.deco { position: absolute; border-radius: 50%; z-index: -1; }
+.deco-1 { width: 90px; height: 90px; right: -30px; top: -30px; background: rgba(255, 255, 255, .35); }
+.deco-2 { width: 46px; height: 46px; left: -18px; bottom: 30px; background: var(--red-light); opacity: .85; }
+
+@media (max-width: 900px) {
+  .hero::before { width: 100%; top: auto; height: 260px; bottom: 0; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ---------- Sezioni ---------- */
+.section { padding: 80px 0; }
+.section-alt { background: var(--surface); }
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+.section-head p { font-size: 1.08rem; }
+
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1080px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 30px 26px; text-align: center;
+}
+.section-alt .card { box-shadow: 0 10px 30px rgba(27, 39, 51, .08); border: 1px solid var(--line); }
+.card .icon { width: 64px; height: 64px; margin: 0 auto 14px; display: block; }
+.card p { font-size: .96rem; margin: 0; }
+.card .tag { display: inline-block; margin-bottom: 8px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* Componenti */
+.component { display: flex; flex-direction: column; }
+.component p { flex: 1; }
+.component { padding-left: 16px; padding-right: 16px; }
+.component .btn { margin: 18px auto 0; }
+.c-blue { border-top: 4px solid var(--blue); }
+.c-green { border-top: 4px solid var(--green); }
+.c-orange { border-top: 4px solid var(--orange); }
+.c-red { border-top: 4px solid var(--red); }
+
+/* Pack (al posto della tabella prezzi di Agnes) */
+.pack { text-align: left; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.pack-head { padding: 26px 26px 18px; border-bottom: 1px solid var(--line); }
+.pack-head h3 { margin: 0 0 2px; font-size: 1.3rem; }
+.pack-size { font-size: 1.9rem; font-weight: 700; color: var(--heading); line-height: 1.1; margin-top: 10px; }
+.pack-size small { font-size: .85rem; font-weight: 400; color: var(--muted); }
+.pack-body { padding: 18px 26px; flex: 1; }
+.pack-body p { font-size: .92rem; margin-bottom: 10px; }
+.pack-list { list-style: none; margin: 0; padding: 0; font-size: .9rem; columns: 2; column-gap: 14px; }
+.pack-list li { padding: 2px 0 2px 16px; position: relative; break-inside: avoid; }
+.pack-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.pack-list li.extra::before { background: var(--orange); }
+.pack-foot { padding: 0 16px 26px; text-align: center; }
+.btn[aria-disabled="true"] { background: #e9eef3; color: var(--muted); box-shadow: none; cursor: default; pointer-events: none; }
+.pack.featured { outline: 3px solid var(--blue); }
+.badge { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--blue); border-radius: 999px; padding: 2px 10px; margin-left: 6px; vertical-align: middle; }
+.note { text-align: center; margin-top: 32px; font-size: .95rem; }
+
+/* Screenshot */
+.shots .shot { box-shadow: var(--shadow); }
+
+/* Codice e segnalazioni */
+.links { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.links li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.links strong { color: var(--heading); }
+
+/* Ringraziamenti e non affiliazione: in evidenza, non in piccolo */
+.thanks { background: linear-gradient(160deg, #eaf5ff, #f6f8fa); }
+.thanks-box {
+  max-width: 860px; margin: 0 auto; background: var(--surface); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 40px 44px; border-left: 6px solid var(--blue);
+}
+.thanks-box h2 { margin-bottom: .6em; font-size: 1.35rem; }   /* titolo piu' piccolo degli altri h2, poco piu' di un h3 */
+.thanks-box p { font-size: 1.1rem; color: var(--heading); }
+.disclaimer {
+  margin-top: 22px; padding: 18px 22px; border-radius: 8px; background: #fff6e8; border: 1px solid #f7d49a;
+  color: #6b4a10; font-size: 1.05rem;
+}
+.disclaimer strong { color: #4a3208; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #15202b; color: #9fb0c0; padding: 48px 0 40px; font-size: .92rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-start; }
+.site-footer a { color: #d6e4f0; }
+.site-footer .brand { color: #fff; }
+.site-footer p { margin: .3em 0; }
+.foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+.pack-list li.whole { column-span: all; margin-bottom: 4px; }
+figure { margin: 0; }
+.pack-size .pack-vol { font-size: .8rem; font-weight: 400; color: var(--muted); }
+.pack-body .pack-hint, .pack-body .pack-file { margin: 14px 0 0; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+.pack-body .pack-file { font-family: Consolas, "Cascadia Mono", monospace; font-size: .74rem; overflow-wrap: anywhere; }
+.nowrap { white-space: nowrap; }
