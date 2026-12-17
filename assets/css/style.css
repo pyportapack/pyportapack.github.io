@@ -16,8 +16,7 @@
   --blue-dark: #0b4fa0;
   --green: #2f7d0d;         /* verde_O   - py-Launch */
   --orange: #f4991b;        /* arancio_B - py-Software */
-  --navy: #12306b;          /* blu_S     - py-MultiPack (per ora; poi rosso_D) */
-  --red: #e30613;
+  --red: #e30613;           /* rosso_D   - py-MultiPack */
   --red-light: #fb5660;
   --radius: 10px;
   --shadow: 0 16px 40px rgba(27, 39, 51, .10);
@@ -167,7 +166,7 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; backg
 .c-blue { border-top: 4px solid var(--blue); }
 .c-green { border-top: 4px solid var(--green); }
 .c-orange { border-top: 4px solid var(--orange); }
-.c-navy { border-top: 4px solid var(--navy); }
+.c-red { border-top: 4px solid var(--red); }
 
 /* Pack (al posto della tabella prezzi di Agnes) */
 .pack { text-align: left; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
