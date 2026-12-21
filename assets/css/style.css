@@ -170,7 +170,9 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; backg
 
 /* Pack (al posto della tabella prezzi di Agnes) */
 .pack { text-align: left; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-.pack-head { padding: 26px 26px 18px; border-bottom: 1px solid var(--line); }
+.pack-head { position: relative; padding: 26px 26px 18px; border-bottom: 1px solid var(--line); }
+.pack-head .pack-icon { position: absolute; top: 22px; right: 22px; width: 56px; height: 56px; }
+.pack-head .tag, .pack-head h3 { padding-right: 64px; }
 .pack-head h3 { margin: 0 0 2px; font-size: 1.3rem; }
 .pack-size { font-size: 1.9rem; font-weight: 700; color: var(--heading); line-height: 1.1; margin-top: 10px; }
 .pack-size small { font-size: .85rem; font-weight: 400; color: var(--muted); }
