@@ -59,6 +59,9 @@ menu, gathers and starts them; py-MultiPack starts several side-by-side suites t
   [SourceForge](https://sourceforge.net/projects/py-portapack/files/), nella
   cartella `py-Software/` · *ready-made packages on SourceForge, in the
   `py-Software/` folder*.
+- **Pack** · *Packs*: Personal, Essentials, Standard, Giga e Forge, ognuno in un unico zip, sono su
+  [SourceForge](https://sourceforge.net/projects/py-portapack/files/py-PortaPack/); Web è in arrivo ·
+  *each as a single zip, on SourceForge; Web is coming soon*.
 - **py-Launch**: dalle [release di GitHub](https://github.com/pyportapack/py-Launch/releases) ·
   *from the GitHub releases*.
 - **py-PortaPack Menu**: dalle [release di GitHub](https://github.com/pyportapack/py-PortaPack/releases) ·
